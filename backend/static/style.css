@@ -1,0 +1,467 @@
+/* ===== Расширенная цветовая палитра ===== */
+:root {
+    --primary: #1a5276;        /* Тёмно-синий */
+    --primary-light: #2e86c1;
+    --accent: #f39c12;         /* Оранжевый */
+    --accent-light: #fdebd0;   /* Бледно-оранжевый */
+    --secondary: #27ae60;      /* Зелёный (сила, надежда) */
+    --secondary-light: #eafaf1;
+    --bg-light: #f8f9fa;
+    --bg-blueish: #eaf2f8;     /* Голубоватый */
+    --text: #212529;
+    --white: #fff;
+    --radius: 8px;
+    --shadow: 0 2px 8px rgba(0,0,0,0.08);
+    --gradient-hero: linear-gradient(135deg, #1a5276 0%, #2e86c1 100%);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    color: var(--text);
+    line-height: 1.6;
+}
+
+.container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+.section { padding: 60px 0; }
+.bg-light { background: var(--bg-light); }
+.skip-link { position: absolute; left: -999px; top: 10px; background: var(--primary); color: #fff; padding: 8px; z-index: 1000; }
+.skip-link:focus { left: 10px; }
+
+/* Шапка */
+.header {
+    background: var(--white);
+    box-shadow: var(--shadow);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 70px;
+}
+
+/* Логотип-ссылка */
+.logo-link {
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    align-items: center;
+}
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.logo-icon { font-size: 36px; }
+.logo strong { display: block; font-size: 18px; color: var(--primary); }
+.logo small { font-size: 12px; color: #666; }
+
+.logo-img {
+    height: 50px;  /* Задайте нужную высоту */
+    width: auto;   /* Ширина подстроится пропорционально */
+    display: block;
+}
+
+.logo-with-image .logo-img {
+    height: 45px;
+}
+
+/* Навигация */
+.nav-list { display: flex; list-style: none; gap: 25px; }
+.nav-link {
+    text-decoration: none;
+    color: var(--text);
+    font-weight: 500;
+    padding: 8px 0;
+    border-bottom: 2px solid transparent;
+    transition: 0.3s;
+}
+.nav-link.active,
+.nav-link:hover {
+    color: var(--primary);
+    border-bottom-color: var(--accent);
+}
+
+/* Бургер */
+.burger { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 10px; }
+.burger-line { width: 25px; height: 3px; background: var(--primary); border-radius: 2px; }
+
+/* Hero-секция с градиентом и слоганом */
+.hero-section {
+    background: var(--gradient-hero);
+    color: var(--white);
+    padding: 80px 0 60px;
+}
+.hero-content {
+    text-align: center;
+    margin-bottom: 50px;
+}
+.hero-title {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    color: var(--white);
+}
+.slogan-block {
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(5px);
+    display: inline-block;
+    padding: 25px 40px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.3);
+}
+.slogan {
+    font-size: 1.8rem;
+    font-style: italic;
+    font-weight: 300;
+    margin-bottom: 5px;
+}
+.home-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+    color: var(--white);
+}
+.home-grid .lead { font-size: 1.2em; margin-bottom: 15px; }
+.home-image img {
+    width: 100%;
+    border-radius: var(--radius);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+/* Цветные фоны секций */
+.section-news {
+    background-color: var(--bg-blueish);
+    border-top: 4px solid var(--primary-light);
+}
+.section-contacts {
+    background-color: var(--secondary-light);
+    border-top: 4px solid var(--secondary);
+}
+.section-map {
+    background-color: var(--accent-light);
+    border-top: 4px solid var(--accent);
+    text-align: center; /* Выравнивание содержимого по центру */
+}
+
+.section-map .container {
+    max-width: 1200px; /* Максимальная ширина контента */
+    margin: 0 auto; /* Горизонтальное выравнивание контейнера */
+    padding: 0 15px; /* Отступы по бокам для маленьких экранов */
+}
+
+.section-map .map-wrapper {
+    max-width: 1000px; /* Ширина iframe */
+    margin: 0 auto; /* Центрирование обертки */
+}
+
+.section-map iframe {
+    width: 100%; /* Адаптивная ширина */
+    height: auto; /* Автоматическая высота */
+    min-height: 700px; /* Минимальная высота */
+    display: block; /* Убирает лишние отступы */
+    margin: 0 auto; /* Центрирование */
+}
+
+/* Заголовки секций */
+.section h2 {
+    font-size: 2rem;
+    margin-bottom: 30px;
+    position: relative;
+    display: inline-block;
+}
+.section h2::after {
+    content: '';
+    display: block;
+    width: 50px;
+    height: 3px;
+    background: var(--accent);
+    margin-top: 8px;
+}
+
+/* Новости */
+.news-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 25px;
+}
+.news-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    transition: transform 0.3s;
+}
+.news-card:hover { transform: translateY(-3px); }
+.news-card img { width: 100%; height: 180px; object-fit: cover; }
+.news-content { padding: 20px; }
+.news-date { color: #888; font-size: 0.9em; margin-bottom: 8px; }
+
+/* Контакты */
+.contacts-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr); /* 5 колонок одинаковой ширины */
+    gap: 20px;
+}
+
+/* Адаптив: если экран уже, карточки переносятся */
+@media (max-width: 1100px) {
+    .contacts-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+
+@media (max-width: 600px) {
+    .contacts-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 400px) {
+    .contacts-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.contact-card {
+    text-align: center;
+    padding: 25px;
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    transition: transform 0.2s;
+}
+.contact-card:hover { transform: translateY(-3px); }
+.contact-card i { font-size: 2em; color: var(--secondary); margin-bottom: 10px; }
+.contact-card h3 { margin-bottom: 8px; color: var(--primary); }
+
+.contact-card a:visited {
+    color: blue;
+}
+
+/* Карта */
+.map-wrapper {
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+}
+
+/* Футер */
+.footer {
+    background: var(--primary);
+    color: var(--white);
+    text-align: center;
+    padding: 25px 0;
+    margin-top: 0;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .home-grid { grid-template-columns: 1fr; }
+    .hero-title { font-size: 2rem; }
+    .slogan { font-size: 1.4rem; }
+    .burger { display: flex; }
+    .main-nav {
+        position: fixed;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: var(--white);
+        box-shadow: var(--shadow);
+        transform: translateY(-120%);
+        transition: 0.3s;
+    }
+    .main-nav.open { transform: translateY(0); }
+    .nav-list { flex-direction: column; align-items: center; padding: 20px; }
+}
+
+/* Фиксированная высота карточек новостей */
+.news-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 400px;
+}
+
+.news-card .news-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.news-card .news-content p {
+    flex: 1;
+}
+
+.news-card img {
+    height: 180px;
+    object-fit: cover;
+    background: #f0f0f0;
+}
+
+/* Заглушка для отсутствующих фото */
+.news-card img[src*="placeholder"],
+.news-card img:not([src]) {
+    background: #e0e0e0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+/* ===== ТОЛЬКО ДЛЯ ТЕЛЕФОНОВ (ПК НЕ ИЗМЕНИТСЯ) ===== */
+@media (max-width: 768px) {
+    
+    /* 1. Убираем белую полосу справа */
+    html, body {
+        max-width: 100%;
+        overflow-x: hidden;
+    }
+    
+    body {
+        overflow-x: hidden;
+        width: 100%;
+        position: relative;
+    }
+    
+    .container {
+        width: 100%;
+        max-width: 100%;
+        padding: 0 15px;
+        overflow-x: hidden;
+    }
+    
+    /* 2. Исправляем шапку (перекрытие) */
+    body {
+        padding-top: 70px;
+    }
+    
+    .header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        background: white;
+        z-index: 1000;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    
+    /* Чтобы контент не залезал под шапку */
+    .section:first-of-type {
+        margin-top: 0;
+    }
+    
+    /* 3. Новости в 1 колонку */
+    .news-grid {
+        grid-template-columns: 1fr !important;
+        gap: 20px;
+    }
+    
+    .news-card {
+        width: 100%;
+        margin: 0;
+    }
+    
+    .news-card img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+    }
+    
+    .news-content {
+        padding: 15px;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+    }
+    
+    /* 4. Контакты на телефоне */
+    .contacts-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 15px;
+    }
+    
+    .contact-card {
+        padding: 12px;
+    }
+    
+    .contact-card i {
+        font-size: 1.5em;
+    }
+    
+    .contact-card h3 {
+        font-size: 0.9rem;
+    }
+    
+    .contact-card p {
+        font-size: 0.8rem;
+        word-break: break-word;
+    }
+    
+    /* 5. Главный экран */
+    .hero-title {
+        font-size: 1.5rem;
+    }
+    
+    .slogan {
+        font-size: 1.1rem;
+    }
+    
+    .slogan-block {
+        padding: 15px 20px;
+    }
+    
+    .home-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    /* 6. Карта */
+    .map-wrapper iframe {
+        width: 100%;
+        height: 300px;
+    }
+    
+    /* 7. Бургер-меню (чтобы не вылезало) */
+    .main-nav {
+        width: 100%;
+        max-width: 100%;
+    }
+    
+    .main-nav.open {
+        width: 100%;
+    }
+    
+    .nav-list {
+        width: 100%;
+        padding: 10px 0;
+    }
+    
+    .nav-link {
+        display: block;
+        text-align: center;
+        padding: 10px;
+    }
+    
+    /* 8. Запрещаем любые вылезания */
+    img, iframe, .news-card, .contact-card, .logo, .nav-container {
+        max-width: 100%;
+    }
+}
+
+/* Очень маленькие телефоны (до 480px) */
+@media (max-width: 480px) {
+    .contacts-grid {
+        grid-template-columns: 1fr !important;
+    }
+    
+    .news-card img {
+        height: 180px;
+    }
+    
+    body {
+        padding-top: 60px;
+    }
+}

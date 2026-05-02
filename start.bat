@@ -1,4 +1,4 @@
 @echo off
-cd backend
+cd site
 python app.py
 pause
